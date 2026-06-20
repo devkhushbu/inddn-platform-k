@@ -1,26 +1,274 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+@theme {
+  --color-brand-yellow:  #FACC15;
+  --color-brand-gold:    #EAB308;
+  --color-brand-amber:   #D97706;
+  --color-ink:           #0F172A;
+  --color-ink-mid:       #475569;
+  --color-ink-muted:     #94A3B8;
+  --color-surface:       #F8FAFC;
+  --color-surface-warm:  #FFFBEB;
+  --color-border:        #E2E8F0;
+  --color-success:       #10B981;
+  --color-error:         #EF4444;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ============================================
+   RESET
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
 }
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.1;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 4px; }
+::selection { background: rgba(250, 204, 21, 0.2); color: #0F172A; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ============================================
+   LAYOUT CONTAINERS
+   ============================================ */
+.container-wide {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.container-custom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+@media (max-width: 1024px) {
+  .container-wide, .container-custom { padding: 0 24px; }
+}
+@media (max-width: 640px) {
+  .container-wide, .container-custom { padding: 0 16px; }
+}
+
+/* ============================================
+   SECTION SPACING
+   ============================================ */
+.section-gap    { padding: 80px 0; }
+.section-gap-sm { padding: 52px 0; }
+.section-padding { padding: 80px 0; }
+
+@media (max-width: 768px) {
+  .section-gap    { padding: 52px 0; }
+  .section-gap-sm { padding: 36px 0; }
+  .section-padding { padding: 52px 0; }
+}
+
+/* ============================================
+   TYPOGRAPHY SYSTEM
+   ============================================ */
+.display-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(36px, 4.5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #0F172A;
+}
+
+.section-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: #0F172A;
+}
+
+.section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #0F172A;
+}
+
+.section-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #D97706;
+}
+
+.text-gradient-yellow {
+  background: linear-gradient(135deg, #D97706 0%, #EAB308 45%, #FACC15 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   BUTTON SYSTEM — the real deal
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Size modifiers */
+.btn-sm  { height: 38px;  padding: 0 18px; border-radius: 10px; font-size: 13px; }
+.btn-md  { height: 46px;  padding: 0 24px; border-radius: 12px; font-size: 14px; }
+.btn-lg  { height: 52px;  padding: 0 30px; border-radius: 14px; font-size: 15px; }
+.btn-xl  { height: 58px;  padding: 0 36px; border-radius: 16px; font-size: 16px; }
+
+/* Variant: Primary yellow */
+.btn-primary {
+  background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+  color: #0F172A;
+  box-shadow: 0 4px 20px rgba(250,204,21,0.38), 0 1px 3px rgba(0,0,0,0.08);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(250,204,21,0.5), 0 2px 6px rgba(0,0,0,0.1);
+  filter: brightness(1.04);
+}
+.btn-primary:active { transform: translateY(0); box-shadow: 0 2px 10px rgba(250,204,21,0.3); }
+
+/* Variant: Dark */
+.btn-dark {
+  background: #0F172A;
+  color: #FACC15;
+  border: 1px solid #1E293B;
+}
+.btn-dark:hover {
+  background: #1E293B;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15,23,42,0.25);
+}
+.btn-dark:active { transform: translateY(0); }
+
+/* Variant: Outline */
+.btn-outline {
+  background: transparent;
+  color: #0F172A;
+  border: 2px solid #E2E8F0;
+}
+.btn-outline:hover {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* Variant: Ghost */
+.btn-ghost {
+  background: transparent;
+  color: #475569;
+  padding: 0 16px;
+}
+.btn-ghost:hover { background: #F1F5F9; color: #0F172A; }
+
+/* Variant: Outline Yellow */
+.btn-outline-yellow {
+  background: transparent;
+  color: #92400E;
+  border: 2px solid #EAB308;
+}
+.btn-outline-yellow:hover {
+  background: #FFFBEB;
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   CARD SYSTEM
+   ============================================ */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.09);
+  border-color: rgba(250,204,21,0.35);
+  transform: translateY(-3px);
+}
+
+.card-sm { border-radius: 14px; }
+.card-lg { border-radius: 24px; }
+
+/* ============================================
+   BADGE SYSTEM
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+.badge-yellow { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+.badge-green  { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+.badge-blue   { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+.badge-dark   { background: #0F172A; color: #FACC15; border: 1px solid #1E293B; }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track { animation: ticker 28s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.45s ease forwards; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+}
+.pulse-green { animation: pulse-glow 2s ease infinite; }
+
+/* ============================================
+   STAR RATING
+   ============================================ */
+.star-filled { color: #FACC15; fill: #FACC15; }
