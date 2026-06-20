@@ -27,7 +27,7 @@ const popularTags = ["Cotton Sarees", "Mobile Chargers", "Ethnic Wear", "Organic
 const fadeUp = (delay = 0) => ({
   initial:    { opacity: 0, y: 22 },
   animate:    { opacity: 1, y: 0  },
-  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
 });
 
 export default function HeroSection() {

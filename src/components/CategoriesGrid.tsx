@@ -1,7 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Flame, Factory, Zap, Package, Star } from "lucide-react";
+import { ArrowRight, Flame, Factory, Zap, Package, Star, type LucideIcon } from "lucide-react";
+
+type IntentItem =
+  | { Icon: LucideIcon; label: string; sub: string; color: string; border: string; iconColor: string; isEmoji?: never; labelText?: never }
+  | { isEmoji: true; label: string; labelText: string; sub: string; color: string; border: string; iconColor: string; Icon?: never };
 
 /* ── Categories with real Unsplash product photos ── */
 const categories = [
@@ -56,13 +60,13 @@ const categories = [
 ];
 
 /* ── Shop by intent chips ── */
-const shopByIntent = [
-  { Icon: Flame,   label: "Trending Now",              sub: "Most Popular",   color: "#FFF7ED", border: "#FED7AA", iconColor: "#F97316" },
-  { Icon: Factory, label: "Buy from Manufacturers",    sub: "Best Prices",    color: "#ECFDF5", border: "#A7F3D0", iconColor: "#10B981" },
-  { Icon: Zap,     label: "Fast Delivery",             sub: "Express Shipping", color: "#EFF6FF", border: "#BFDBFE", iconColor: "#3B82F6" },
-  { Icon: Package, label: "Best Wholesale",            sub: "Bulk Deals",     color: "#F5F3FF", border: "#DDD6FE", iconColor: "#8B5CF6" },
-  { label: "🇮🇳",   labelText: "Made in India",        sub: "Local Products", color: "#FFFBEB", border: "#FDE68A", iconColor: "#D97706", isEmoji: true },
-  { Icon: Star,    label: "Top Rated",                 sub: "4★ & Above",    color: "#FDF2F8", border: "#FBCFE8", iconColor: "#EC4899" },
+const shopByIntent: IntentItem[] = [
+  { Icon: Flame,   label: "Trending Now",           sub: "Most Popular",    color: "#FFF7ED", border: "#FED7AA", iconColor: "#F97316" },
+  { Icon: Factory, label: "Buy from Manufacturers", sub: "Best Prices",     color: "#ECFDF5", border: "#A7F3D0", iconColor: "#10B981" },
+  { Icon: Zap,     label: "Fast Delivery",          sub: "Express Shipping",color: "#EFF6FF", border: "#BFDBFE", iconColor: "#3B82F6" },
+  { Icon: Package, label: "Best Wholesale",         sub: "Bulk Deals",      color: "#F5F3FF", border: "#DDD6FE", iconColor: "#8B5CF6" },
+  { isEmoji: true, label: "🇮🇳", labelText: "Made in India", sub: "Local Products", color: "#FFFBEB", border: "#FDE68A", iconColor: "#D97706" },
+  { Icon: Star,    label: "Top Rated",              sub: "4★ & Above",     color: "#FDF2F8", border: "#FBCFE8", iconColor: "#EC4899" },
 ];
 
 export default function CategoriesGrid() {
@@ -217,7 +221,7 @@ export default function CategoriesGrid() {
                 border: `1px solid ${item.border}`,
                 display: "flex", alignItems: "center", justifyContent: "center",
               }}>
-                {(item as { isEmoji?: boolean }).isEmoji ? (
+                {item.isEmoji ? (
                   <span style={{ fontSize: 16 }}>{item.label}</span>
                 ) : (
                   <item.Icon style={{ width: 15, height: 15, color: item.iconColor }} />
@@ -230,7 +234,7 @@ export default function CategoriesGrid() {
                   fontSize: 11, color: "#1F2937",
                   whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
                 }}>
-                  {(item as { labelText?: string }).labelText ?? item.label}
+                  {item.isEmoji ? item.labelText : item.label}
                 </div>
                 <div style={{
                   fontFamily: "var(--font-body)", fontSize: 9.5,
