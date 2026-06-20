@@ -102,11 +102,7 @@ export default function CategoriesGrid() {
         </div>
 
         {/* ── Category Cards — real product photos ── */}
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(8, 1fr)",
-          gap: 10,
-        }}>
+        <div className="grid-cat-cards">
           {categories.map((cat, i) => (
             <motion.a
               key={cat.name}
@@ -183,12 +179,7 @@ export default function CategoriesGrid() {
         </div>
 
         {/* ── Shop by Intent ── */}
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(6, 1fr)",
-          gap: 10,
-          marginTop: 12,
-        }}>
+        <div className="grid-intent-chips">
           {shopByIntent.map((item, i) => (
             <motion.a
               key={i}

@@ -272,3 +272,75 @@ h1, h2, h3, h4, h5, h6 {
    STAR RATING
    ============================================ */
 .star-filled { color: #FACC15; fill: #FACC15; }
+
+/* ============================================
+   RESPONSIVE GRID LAYOUTS
+   ============================================ */
+
+/* Hero: single column on mobile → 2-col on desktop */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+  padding: 32px 0;
+}
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr 440px;
+    gap: 56px;
+    align-items: center;
+    padding: 48px 0;
+  }
+}
+
+/* Hero right panel: always visible as flex column */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Category photo cards: 4-col on mobile → 8-col on desktop */
+.grid-cat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (min-width: 1024px) {
+  .grid-cat-cards {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+/* Shop-by-intent chips: 2-col → 3-col → 6-col */
+.grid-intent-chips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+@media (min-width: 640px) {
+  .grid-intent-chips {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .grid-intent-chips {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Product showcase: stacked on mobile → sidebar on desktop */
+.showcase-main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .showcase-main-grid {
+    grid-template-columns: 1fr 280px;
+  }
+}

@@ -271,7 +271,7 @@ export default function ProductShowcase() {
       {/* ══════════════ Top Picks + Deal of Day ══════════════ */}
       <section className="section-gap-sm" style={{ background: "#FFFFFF" }}>
         <div className="container-wide">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 280px", gap: 24, alignItems: "start" }}>
+          <div className="showcase-main-grid">
 
             {/* Top Picks */}
             <div>

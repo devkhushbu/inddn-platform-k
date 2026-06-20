@@ -59,14 +59,7 @@ export default function HeroSection() {
       <div className="container-wide relative z-10 flex items-center"
         style={{ minHeight: "clamp(500px, 75vh, 680px)" }}
       >
-        <div style={{
-          display:"grid",
-          gridTemplateColumns:"1fr 440px",
-          gap:"56px",
-          alignItems:"center",
-          width:"100%",
-          padding:"48px 0",
-        }}>
+        <div className="hero-grid">
 
           {/* ══════════════ LEFT ══════════════ */}
           <div style={{ display:"flex", flexDirection:"column", gap:"0" }}>
@@ -145,7 +138,7 @@ export default function HeroSection() {
               </div>
 
               {/* Popular tags */}
-              <div style={{ display:"flex", alignItems:"center", gap:8, marginTop:12, flexWrap:"nowrap" }}>
+              <div style={{ display:"flex", alignItems:"center", gap:8, marginTop:12, flexWrap:"wrap" }}>
                 <span style={{ fontSize:12, color:"#94A3B8", fontFamily:"var(--font-body)", flexShrink:0 }}>
                   Popular:
                 </span>
@@ -164,8 +157,10 @@ export default function HeroSection() {
             {/* ── Stats strip ── */}
             <motion.div
               {...fadeUp(0.3)}
+              className="no-scrollbar"
               style={{
                 display:"flex", alignItems:"center", gap:0,
+                overflowX:"auto",
                 padding:"18px 20px",
                 background:"rgba(255,255,255,0.8)",
                 borderRadius:16,
@@ -179,7 +174,7 @@ export default function HeroSection() {
                 return (
                   <div key={s.label} style={{
                     display:"flex", alignItems:"center", gap:10,
-                    flex:1,
+                    flex:"0 0 auto",
                     paddingRight: i < stats.length - 1 ? 20 : 0,
                     marginRight: i < stats.length - 1 ? 20 : 0,
                     borderRight: i < stats.length - 1 ? "1px solid #E2E8F0" : "none",
@@ -216,7 +211,7 @@ export default function HeroSection() {
             initial={{ opacity:0, x:40 }}
             animate={{ opacity:1, x:0  }}
             transition={{ duration:0.65, delay:0.12, ease:[0.22,1,0.36,1] }}
-            style={{ display:"flex", flexDirection:"column", gap:12 }}
+            className="hero-right"
           >
             {/* Featured brand card */}
             <div style={{
